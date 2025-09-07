@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stickere Personalizate - Acasă</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+    body {
+      background: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #007acc;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #333;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #ff6600;
+    }
+    .cart-chat {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #007acc;
+      transition: color 0.3s ease;
+    }
+    .cart-chat:hover {
+      color: #ff6600;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1585063149204-2f035f0a9d38?auto=format&fit=crop&w=1470&q=80') center center/cover no-repeat;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+    .hero-overlay {
+      background: rgba(0, 0, 0, 0.45);
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+    }
+    .hero-content button {
+      background: #ff6600;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .hero-content button:hover {
+      background: #e65500;
+    }
+
+    /* Categories */
+    .categories {
+      max-width: 1200px;
+      margin: 40px auto 60px;
+      display: grid;
+      gap: 25px;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      padding: 0 20px;
+    }
+    .category-card {
+      background: #fafafa;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 15px;
+    }
+    .category-card img {
+      border-radius: 8px;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    .category-card:hover {
+      box-shadow: 0 6px 15px rgba(255,102,0,0.3);
+    }
+    .category-card h3 {
+      font-size: 1.25rem;
+      color: #007acc;
+      font-weight: 700;
+    }
+
+    /* Benefits */
+    .benefits {
+      background: #f0f8ff;
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto 60px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      max-width: 300px;
+      text-align: left;
+    }
+    .benefit-icon {
+      background: #007acc;
+      color: white;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.6rem;
+    }
+    .benefit-text {
+      font-weight: 600;
+      color: #333;
+      font-size: 1rem;
+    }
+
+    /* Products carousel */
+    .products {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+    .products h2 {
+      color: #007acc;
+      font-weight: 700;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+    .products-carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+    .product-card {
+      min-width: 250px;
+      background: #fafafa;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      padding: 15px;
+    }
+    .product-card img {
+      border-radius: 8px;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    .product-card h3 {
+      font-size: 1.2rem;
+      color: #007acc;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .product-card .price {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+    .product-card button {
+      background: #ff6600;
+      border: none;
+      padding: 12px 25px;
+      font-weight: 700;
+      color: white;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .product-card button:hover {
+      background: #e65500;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      max-width: 1000px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .testimonials h2 {
+      font-weight: 700;
+      color: #007acc;
+      margin-bottom: 35px;
+      font-size: 1.8rem;
+    }
+    .testimonial-item {
+      margin-bottom: 25px;
+    }
+    .testimonial-text {
+      font-style: italic;
+      color: #555;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 15px;
+    }
+    .testimonial-author {
+      font-weight: 700;
+      color: #333;
+      font-size: 1rem;
+    }
+    .testimonial-author img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-top: 10px;
+      object-fit: cover;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #eee;
+      padding: 30px 20px;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .footer-section {
+      flex: 1 1 200px;
+    }
+    .footer-section h3 {
+      color: #ff6600;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    .footer-section ul {
+      list-style: none;
+    }
+    .footer-section ul li {
+      margin-bottom: 10px;
+    }
+    .footer-section ul li a {
+      color: #ccc;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+    .footer-section ul li a:hover {
+      color: #ff6600;
+    }
+    .footer-contact p {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    .social-icons a {
+      color: #ff6600;
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    .social-icons a:hover {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 15px;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .categories {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .benefits {
+        flex-direction: column;
+        gap: 25px;
+      }
+    }
+    @media (max-width: 480px) {
+      .categories {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <div class="logo">StickerePro</div>
+    <nav>
+      <ul>
+        <li><a href="#">Acasă</a></li>
+        <li><a href="#">Produse</a></li>
+        <li><a href="#">Personalizare</a></li>
+        <li><a href="#">Despre noi</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="cart-chat" title="Coș cumpărături și chat">
+      🛒
+      💬
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Stickere personalizate gata rapid, de calitate premium</h1>
+      <button>Creează acum!</button>
+    </div>
+  </section>
+
+  <section class="categories" aria-label="Categorii stickere">
+    <article class="category-card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=600&q=80" alt="Stickere auto" />
+      <h3>Stickere auto</h3>
+    </article>
+    <article class="category-card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1506619216599-9f09a9b82b81?auto=format&fit=crop&w=600&q=80" alt="Stickere afaceri" />
+      <h3>Stickere afaceri</h3>
+    </article>
+    <article class="category-card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80" alt="Stickere foto" />
+      <h3>Stickere foto</h3>
+    </article>
+    <article class="category-card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1501425359017-7812ee905505?auto=format&fit=crop&w=600&q=80" alt="Stickere decorative" />
+      <h3>Stickere decorative</h3>
+    </article>
+  </section>
+
+  <section class="benefits" aria-label="Beneficii">
+    <div class="benefit-item">
+      <div class="benefit-icon">✓</div>
+      <div class="benefit-text">Materiale premium și durabile</div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">🚚</div>
+      <div class="benefit-text">Livrare rapidă în toată țara</div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">🖥️</div>
+      <div class="benefit-text">Previzualizare online gratuită</div>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">🎨</div>
+      <div class="benefit-text">Design personalizat fără costuri ascunse</div>
+    </div>
+  </section>
+
+  <section class="products" aria-label="Produse populare">
+    <h2>Produse populare</h2>
+    <div class="products-carousel" tabindex="0" aria-roledescription="carousel">
+      <article class="product-card" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1506259091722-d5f4be6ef12b?auto=format&fit=crop&w=600&q=80" alt="Sticker auto sport" />
+        <h3>Sticker auto sport</h3>
+        <div class="price">25 RON</div>
+        <button>Comandă</button>
+      </article>
+      <article class="product-card" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1587825140417-aacf438b8ce5?auto=format&fit=crop&w=600&q=80" alt="Sticker logo afacere" />
+        <h3>Sticker logo afacere</h3>
+        <div class="price">30 RON</div>
+        <button>Comandă</button>
+      </article>
+      <article class="product-card" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80" alt="Sticker foto personalizat" />
+        <h3>Sticker foto personalizat</h3>
+        <div class="price">20 RON</div>
+        <button>Comandă</button>
+      </article>
+      <article class="product-card" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1501425359017-7812ee905505?auto=format&fit=crop&w=600&q=80" alt="Sticker decorativ" />
+        <h3>Sticker decorativ</h3>
+        <div class="price">15 RON</div>
+        <button>Comandă</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="testimonials" aria-label="Testimoniale clienți">
+    <h2>Ce spun clienții noștri</h2>
+    <article class="testimonial-item" tabindex="0">
+      <p class="testimonial-text">„Stickerele au fost excelente și livrarea a fost rapidă! Recomand cu încredere.”</p>
+      <div class="testimonial-author">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Maria Popescu" />
+        <div>Maria Popescu</div>
+      </div>
+    </article>
+    <article class="testimonial-item" tabindex="0">
+      <p class="testimonial-text">„Calitate superioară și personalizare ușoară. Foarte multumit!”</p>
+      <div class="testimonial-author">
+        <img src="https://randomuser.me/api/portraits/men/34.jpg" alt="Andrei Ionescu" />
+        <div>Andrei Ionescu</div>
+      </div>
+    </article>
+    <article class="testimonial-item" tabindex="0">
+      <p class="testimonial-text">„Serviciul clienți a fost foarte amabil și mi-au dat sfaturi utile.”</p>
+      <div class="testimonial-author">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Elena Georgescu" />
+        <div>Elena Georgescu</div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Link-uri utile</h3>
+        <ul>
+          <li><a href="#">Politici</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Termeni și condiții</a></li>
+        </ul>
+      </div>
+      <div class="footer-section footer-contact">
+        <h3>Contact</h3>
+        <p>Email: contact@stickerepro.ro</p>
+        <p>Telefon: +40 123 456 789</p>
+        <p>Adresă: Str. Exemplu 10, București</p>
+        <div class="social-icons" aria-label="Rețele sociale">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="TikTok">🎵</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
